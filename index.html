@@ -1,863 +1,487 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Шпаргалка цоколів авто — Superauto-Led | Підбір LED-ламп 2000–2015</title>
-  <meta name="description" content="Зручна шпаргалка цоколів ламп (ближнє, дальнє, ПТФ, габарити) для найпопулярніших авто в Україні 2000–2015 років. Підбір LED-ламп, Canbus, знижка для ЗСУ, OLX Доставка." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: {
-              dark: '#0b1120',
-              card: '#111827',
-              border: '#1f2937',
-              amber: '#f59e0b',
-              amberHover: '#fbbf24',
-              blue: '#38bdf8'
-            }
-          }
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Підбір LED-ламп за автомобілем — Супер-АвтоLED</title>
+
+    <meta name="description"
+          content="Підбір автомобільних LED-ламп за маркою, моделлю та роком випуску. Ближнє світло, дальнє світло, ПТФ, габарити та ДХО. Консультація через OLX та Viber.">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#0b1120">
+
+    <link rel="canonical"
+          href="https://superauto-led.com.ua/">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="uk_UA">
+
+    <meta property="og:site_name" content="Супер-АвтоLED">
+
+    <meta property="og:title"
+          content="Супер-АвтоLED — Підбір автомобільних LED-ламп">
+
+    <meta property="og:description"
+          content="Дізнайтеся, які лампи встановлені у вашому автомобілі. Швидкий підбір за маркою, моделлю та роком випуску.">
+
+    <meta property="og:url"
+          content="https://superauto-led.com.ua/">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .contact-actions {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #0b1120;
-      color: #f3f4f6;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.10), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10), transparent 35%);
-      background-attachment: fixed;
-    }
-    .scrollbar-thin::-webkit-scrollbar {
-      height: 6px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-track {
-      background: #111827;
-      border-radius: 9999px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-      background: #374151;
-      border-radius: 9999px;
-    }
-  </style>
+
+        .contact-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            width: auto;
+            min-width: 0;
+            max-width: 100%;
+            min-height: 46px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-actions .viber-btn {
+            background: #30284b;
+            border: 1px solid #7560a8;
+            color: #ede9fe;
+        }
+
+        .contact-actions .viber-btn:hover {
+            background: #443568;
+            border-color: #a78bfa;
+        }
+
+        @media (max-width: 640px) {
+
+            .contact-actions {
+                gap: 10px;
+            }
+
+            .contact-actions .btn {
+                flex: 1 1 115px;
+                width: auto;
+                min-width: 0;
+                padding: 11px 6px;
+                font-size: 13px;
+                line-height: 1.35;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .contact-actions .btn {
+                flex-basis: 100px;
+                padding: 10px 4px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+    <script defer src="config.js"></script>
+    <script defer src="lamps.js"></script>
+    <script defer src="data/database.js"></script>
+    <script defer src="app.js"></script>
+
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- ================= ШАПКА ================= -->
-  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-3">
-          <!-- Іконка фари (SVG) -->
-          <div class="shrink-0 w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shadow-lg shadow-amber-500/10">
-            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 6H6a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h3a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z" />
-              <path d="M15 8h6" />
-              <path d="M15 12h7" />
-              <path d="M15 16h5" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-              Superauto-Led <span class="text-amber-400">— Шпаргалка цоколів авто (2000–2015)</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>Підбір LED-ламп</span>
-              <span class="text-slate-600">•</span>
-              <span class="text-emerald-400 font-medium">13 років на OLX</span>
-              <span class="text-slate-600">•</span>
-              <span class="text-amber-300 font-medium">Знижка для ЗСУ</span>
-              <span class="text-slate-600">•</span>
-              <span class="text-sky-300 font-medium">OLX Доставка</span>
-            </p>
-          </div>
-        </div>
+<body>
 
-        <a
-          href="https://www.olx.ua/"
-          data-olx-link
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20 whitespace-nowrap"
-        >
-          <span>Магазин на OLX</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7" />
-            <path d="M7 7h10v10" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </header>
+    <!-- Шапка -->
 
-  <!-- ================= ОСНОВНИЙ КОНТЕНТ ================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <header class="header">
 
-    <!-- Блок пошуку та фільтрів -->
-    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl mb-6 sm:mb-8">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Пошук -->
-        <div class="md:col-span-6">
-          <label for="searchInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Пошук марки або моделі
-          </label>
-          <div class="relative">
-            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Наприклад: Passat B6, Octavia A7, Lanos, Megane 3..."
-              class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm sm:text-base transition"
-            />
-            <button
-              id="clearSearchBtn"
-              type="button"
-              title="Очистити пошук"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
+        <div class="container header-inner">
 
-        <!-- Фільтр по марці -->
-        <div class="md:col-span-3">
-          <label for="brandSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Марка авто
-          </label>
-          <select
-            id="brandSelect"
-            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm sm:text-base transition"
-          >
-            <option value="all">Усі марки</option>
-          </select>
-        </div>
+            <a class="logo"
+               href="./"
+               aria-label="Супер-АвтоLED — головна">
 
-        <!-- Фільтр по року випуску -->
-        <div class="md:col-span-3">
-          <label for="yearSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Рік випуску
-          </label>
-          <select
-            id="yearSelect"
-            class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm sm:text-base transition"
-          >
-            <option value="all">Усі роки (2000–2015)</option>
-          </select>
-        </div>
-      </div>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="38"
+                     height="38"
+                     viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-      <!-- Швидкі теги марок -->
-      <div class="mt-4 pt-4 border-t border-slate-800/80">
-        <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin" id="brandTags">
-          <!-- Теги генеруються через JS -->
-        </div>
-      </div>
-    </section>
+                    <path d="M16 32C16 27 10 25 10 17
+                             A14 14 0 0 1 38 17
+                             C38 25 32 27 32 32Z"/>
 
-    <!-- Лічильник результатів + скидання фільтрів -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
-      <p id="resultsCount" class="text-sm text-slate-300 font-medium"></p>
-      <button
-        id="resetFiltersBtn"
-        type="button"
-        class="hidden text-xs sm:text-sm text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4 transition"
-      >
-        Скинути всі фільтри
-      </button>
-    </div>
+                    <path d="M17 37H31"/>
 
-    <!-- Сітка карток автомобілів -->
-    <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      <!-- Картки генеруються через JS -->
-    </section>
+                    <path d="M20 42H28"/>
 
-    <!-- Повідомлення, якщо нічого не знайдено -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-800 flex items-center justify-center text-amber-400 text-2xl">
-        🔎
-      </div>
-      <h2 class="text-lg sm:text-xl font-bold text-white mb-2">Авто не знайдено в базі</h2>
-      <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
-        Спробуйте змінити запит або рік випуску. Або напишіть нам марку, рік і фото фари — підберемо LED-лампи за 2 хвилини!
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button
-          id="emptyResetBtn"
-          type="button"
-          class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition"
-        >
-          Показати всі авто
-        </button>
-        <a
-          href="https://www.olx.ua/"
-          data-olx-link
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
-        >
-          Підібрати в Superauto-Led на OLX
-        </a>
-      </div>
-    </div>
-  </main>
+                    <path d="M25 9L18 20H24L22 28L30 16H24Z"/>
 
-  <!-- ================= ПІДВАЛ (БЛОК ДОВІРИ) ================= -->
-  <footer class="mt-10 border-t border-slate-800 bg-slate-950/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border border-amber-500/25 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-3">
-            ✓ Перевірений продавець — 13 років на OLX
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
-            Не знайшли своє авто або не впевнені, чи потрібен Canbus / адаптер?
-          </h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Напишіть нам марку, рік та фото фари — підберемо LED-лампи за 2 хвилини. Допоможемо обрати правильний цоколь під рефлектор чи лінзу, щоб не сліпити зустрічних. Діє знижка для ЗСУ та OLX Доставка.
-          </p>
-        </div>
-
-        <a
-          href="https://www.olx.ua/"
-          data-olx-link
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base transition shadow-lg shadow-amber-500/25 whitespace-nowrap"
-        >
-          <span>Перейти в магазин Superauto-Led на OLX</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-
-      <p class="text-center text-xs text-slate-500 mt-6">
-        © <span id="currentYear"></span> Superauto-Led — Інформаційна шпаргалка цоколів авто (2000–2015). Перед покупкою рекомендуємо уточнити тип фари (рефлектор, лінза або штатний ксенон).
-      </p>
-    </div>
-  </footer>
-
-  <!-- ================= СКРИПТ ТА БАЗА ДАНИХ ================= -->
-  <script>
-    // =========================================================================
-    // НАЛАШТУВАННЯ ПОСИЛАННЯ НА ВАШ МАГАЗИН OLX
-    // Щоб змінити посилання на ВСІХ кнопках сайту одночасно — замініть URL нижче:
-    // =========================================================================
-    const OLX_STORE_URL = 'https://www.olx.ua/';
-
-    // База даних найпопулярніших авто в Україні (2000–2015)
-    const CARS_DB = [
-      {
-        brand: 'Volkswagen',
-        model: 'Passat B5+',
-        yearFrom: 2000,
-        yearTo: 2005,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H3',
-        parking: 'W5W',
-        note: 'Зустрічається штатний ксенон D2S.',
-        orderLabel: 'H7'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Passat B6',
-        yearFrom: 2005,
-        yearTo: 2010,
-        low: 'H7',
-        high: 'H7',
-        fog: 'HB4 (9006) / H11',
-        parking: 'W5W',
-        note: 'Потрібен Canbus (обманка) та часто перехідник під H7.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Passat B7',
-        yearFrom: 2010,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H8 / H11',
-        parking: 'W5W',
-        note: 'Суворий контроль ламп (Canbus), часто адаптер H7.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Golf 4',
-        yearFrom: 2000,
-        yearTo: 2004,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H3',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / H1'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Golf 5',
-        yearFrom: 2003,
-        yearTo: 2009,
-        low: 'H7',
-        high: 'H7',
-        fog: 'HB4 (9006) / H11',
-        parking: 'W5W',
-        note: 'Canbus бажано.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Golf 6',
-        yearFrom: 2008,
-        yearTo: 2013,
-        low: 'H7',
-        high: 'H15 (ДХО+дальнє)',
-        fog: 'HB4 (9006) / H8',
-        parking: 'W5W / H15',
-        note: 'Потрібен адаптер H7 та Canbus.',
-        orderLabel: 'H7 / H15'
-      },
-      {
-        brand: 'Volkswagen',
-        model: 'Jetta 6',
-        yearFrom: 2010,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'HB4 (9006) / H8',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7'
-      },
-      {
-        brand: 'Skoda',
-        model: 'Octavia Tour (A4)',
-        yearFrom: 2000,
-        yearTo: 2010,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H3',
-        parking: 'W5W',
-        note: 'Класичний рефлектор, важлива чітка СТГ.',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'Skoda',
-        model: 'Octavia A5',
-        yearFrom: 2004,
-        yearTo: 2013,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H8 / H1',
-        parking: 'W5W',
-        note: 'Часто потрібен Canbus.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Skoda',
-        model: 'Octavia A7',
-        yearFrom: 2013,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H15',
-        fog: 'H8 / H11',
-        parking: 'W5W',
-        note: 'Canbus обов’язково.',
-        orderLabel: 'H7 / H15'
-      },
-      {
-        brand: 'Skoda',
-        model: 'Fabia 2',
-        yearFrom: 2007,
-        yearTo: 2014,
-        low: 'H7 (або H4 у базі)',
-        high: 'H7 (або H4)',
-        fog: 'H8 / HB4',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / H4'
-      },
-      {
-        brand: 'Renault',
-        model: 'Megane 2',
-        yearFrom: 2002,
-        yearTo: 2009,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H11',
-        parking: 'W5W',
-        note: 'Лінза або рефлектор.',
-        orderLabel: 'H7 / H1'
-      },
-      {
-        brand: 'Renault',
-        model: 'Megane 3',
-        yearFrom: 2008,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H11',
-        parking: 'W5W',
-        note: 'Обмежене місце під кришкою, краще компактні LED.',
-        orderLabel: 'H7'
-      },
-      {
-        brand: 'Renault',
-        model: 'Scenic 3',
-        yearFrom: 2009,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H11',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7'
-      },
-      {
-        brand: 'Renault',
-        model: 'Logan / Sandero',
-        yearFrom: 2004,
-        yearTo: 2015,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H11 / H16',
-        parking: 'W5W',
-        note: 'H4 — вибирати лампи зі шторкою для чіткої СТГ.',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'Renault',
-        model: 'Duster 1',
-        yearFrom: 2010,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H11',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / H1'
-      },
-      {
-        brand: 'Ford',
-        model: 'Focus 2',
-        yearFrom: 2004,
-        yearTo: 2011,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H11 / H8',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / H1'
-      },
-      {
-        brand: 'Ford',
-        model: 'Focus 3',
-        yearFrom: 2011,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H11 / H8',
-        parking: 'W5W',
-        note: 'Може знадобитись Canbus та адаптер H7.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Daewoo / ZAZ',
-        model: 'Lanos / Sens',
-        yearFrom: 2000,
-        yearTo: 2015,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H3',
-        parking: 'W5W',
-        note: 'Найпопулярніше авто, важлива чітка СТГ, щоб не сліпити.',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'Chevrolet',
-        model: 'Aveo',
-        yearFrom: 2002,
-        yearTo: 2011,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H3 / H11',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'Opel',
-        model: 'Astra G',
-        yearFrom: 2000,
-        yearTo: 2009,
-        low: 'H7',
-        high: 'HB3 (9005)',
-        fog: 'H3',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / HB3'
-      },
-      {
-        brand: 'Opel',
-        model: 'Astra H',
-        yearFrom: 2004,
-        yearTo: 2014,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H3 / H11',
-        parking: 'W5W',
-        note: 'Потрібен Canbus.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Hyundai',
-        model: 'Tucson 1',
-        yearFrom: 2004,
-        yearTo: 2010,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H27 (881)',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'Hyundai',
-        model: 'Elantra MD',
-        yearFrom: 2010,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H1',
-        fog: 'H27 (881) / H8',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / H1'
-      },
-      {
-        brand: 'Kia',
-        model: 'Sportage 3',
-        yearFrom: 2010,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H27 (881)',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7'
-      },
-      {
-        brand: 'Toyota',
-        model: 'Camry 40',
-        yearFrom: 2006,
-        yearTo: 2011,
-        low: 'H11',
-        high: 'HB3 (9005)',
-        fog: 'H11',
-        parking: 'W5W',
-        note: 'Часто зустрічається штатний ксенон D4S.',
-        orderLabel: 'H11 / HB3'
-      },
-      {
-        brand: 'Toyota',
-        model: 'Corolla (E120 / E150)',
-        yearFrom: 2001,
-        yearTo: 2013,
-        low: 'H7 / HB4 (9006)',
-        high: 'HB3 (9005)',
-        fog: 'H11',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H7 / HB4'
-      },
-      {
-        brand: 'Mitsubishi',
-        model: 'Lancer 9',
-        yearFrom: 2003,
-        yearTo: 2007,
-        low: 'H4',
-        high: 'H4',
-        fog: 'H11',
-        parking: 'W5W',
-        note: '',
-        orderLabel: 'H4'
-      },
-      {
-        brand: 'BMW',
-        model: 'E46 / E39',
-        yearFrom: 2000,
-        yearTo: 2005,
-        low: 'H7',
-        high: 'H7',
-        fog: 'HB4 / H11',
-        parking: 'W5W',
-        note: 'Часто штатний ксенон D2S, обов’язковий Canbus.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Audi',
-        model: 'A6 C6',
-        yearFrom: 2004,
-        yearTo: 2011,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H11 / H7',
-        parking: 'W5W',
-        note: 'Багато комплектацій з D2S/D3S, потрібен Canbus.',
-        orderLabel: 'H7 Canbus'
-      },
-      {
-        brand: 'Audi',
-        model: 'Q5 (8R)',
-        yearFrom: 2008,
-        yearTo: 2015,
-        low: 'H7',
-        high: 'H7',
-        fog: 'H11',
-        parking: 'W5W',
-        note: 'Для версій з ксеноном — D3S, потрібен Canbus.',
-        orderLabel: 'H7 Canbus'
-      }
-    ];
-
-    // Елементи інтерфейсу
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const brandSelect = document.getElementById('brandSelect');
-    const yearSelect = document.getElementById('yearSelect');
-    const brandTags = document.getElementById('brandTags');
-    const cardsGrid = document.getElementById('cardsGrid');
-    const resultsCount = document.getElementById('resultsCount');
-    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-    const emptyState = document.getElementById('emptyState');
-    const emptyResetBtn = document.getElementById('emptyResetBtn');
-
-    // Стан фільтрів
-    const state = {
-      search: '',
-      brand: 'all',
-      year: 'all'
-    };
-
-    // Оновлення всіх статичних посилань на OLX
-    function applyOlxLinks() {
-      document.querySelectorAll('[data-olx-link]').forEach(el => {
-        el.setAttribute('href', OLX_STORE_URL);
-      });
-    }
-
-    // Отримання унікальних марок
-    function getUniqueBrands() {
-      return [...new Set(CARS_DB.map(c => c.brand))];
-    }
-
-    // Ініціалізація фільтрів (марки та роки)
-    function initFilters() {
-      const brands = getUniqueBrands();
-
-      // Select марок
-      brands.forEach(brand => {
-        const option = document.createElement('option');
-        option.value = brand;
-        option.textContent = brand;
-        brandSelect.appendChild(option);
-      });
-
-      // Швидкі кнопки-теги марок
-      const allBtn = createBrandTag('Усі марки', 'all');
-      brandTags.appendChild(allBtn);
-      brands.forEach(brand => {
-        brandTags.appendChild(createBrandTag(brand, brand));
-      });
-
-      // Select років (2015 → 2000)
-      for (let y = 2015; y >= 2000; y--) {
-        const option = document.createElement('option');
-        option.value = String(y);
-        option.textContent = String(y);
-        yearSelect.appendChild(option);
-      }
-
-      updateActiveTagStyles();
-    }
-
-    function createBrandTag(label, value) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.brandTag = value;
-      btn.textContent = label;
-      btn.className = 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition';
-      btn.addEventListener('click', () => {
-        state.brand = value;
-        brandSelect.value = value;
-        updateActiveTagStyles();
-        render();
-      });
-      return btn;
-    }
-
-    function updateActiveTagStyles() {
-      document.querySelectorAll('[data-brand-tag]').forEach(btn => {
-        const isActive = btn.dataset.brandTag === state.brand;
-        btn.className = isActive
-          ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition bg-amber-500 border-amber-400 text-slate-950 shadow-sm shadow-amber-500/30'
-          : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition bg-slate-950/70 border-slate-700 text-slate-300 hover:border-amber-500/60 hover:text-white';
-      });
-    }
-
-    // Фільтрація масиву авто
-    function getFilteredCars() {
-      const q = state.search.trim().toLowerCase();
-      return CARS_DB.filter(car => {
-        const matchBrand = state.brand === 'all' || car.brand === state.brand;
-        const matchYear = state.year === 'all' || (Number(state.year) >= car.yearFrom && Number(state.year) <= car.yearTo);
-        const searchText = `${car.brand} ${car.model} ${car.yearFrom} ${car.yearTo} ${car.low} ${car.high} ${car.fog} ${car.note}`.toLowerCase();
-        const matchSearch = !q || searchText.includes(q);
-        return matchBrand && matchYear && matchSearch;
-      });
-    }
-
-    // Відмальовування карток
-    function render() {
-      const filtered = getFilteredCars();
-      const hasFilters = state.search.trim() !== '' || state.brand !== 'all' || state.year !== 'all';
-
-      clearSearchBtn.classList.toggle('hidden', state.search.trim() === '');
-      resetFiltersBtn.classList.toggle('hidden', !hasFilters);
-
-      resultsCount.textContent = `Знайдено моделей: ${filtered.length} із ${CARS_DB.length}`;
-
-      if (filtered.length === 0) {
-        cardsGrid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      cardsGrid.classList.remove('hidden');
-
-      cardsGrid.innerHTML = filtered.map(car => {
-        const noteHtml = car.note
-          ? `<div class="mt-3 px-3 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs leading-relaxed flex items-start gap-2">
-               <span class="shrink-0 text-amber-400 font-bold">ℹ</span>
-               <span>${car.note}</span>
-             </div>`
-          : '';
-
-        return `
-          <article class="flex flex-col bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-4 sm:p-5 transition duration-200 shadow-lg">
-            <!-- Заголовок картки -->
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sky-400">${car.brand}</p>
-                <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${car.model}</h2>
-              </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300">
-                ${car.yearFrom}–${car.yearTo}
-              </span>
-            </div>
-
-            <!-- Сітка цоколів -->
-            <div class="grid grid-cols-2 gap-2.5 text-sm">
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Ближнє світло</span>
-                <span class="font-bold text-amber-300">${car.low}</span>
-              </div>
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Дальнє світло</span>
-                <span class="font-bold text-white">${car.high}</span>
-              </div>
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">ПТФ (туманки)</span>
-                <span class="font-semibold text-slate-200">${car.fog}</span>
-              </div>
-              <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
-                <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Габарити</span>
-                <span class="font-semibold text-slate-200">${car.parking}</span>
-              </div>
-            </div>
-
-            ${noteHtml}
-
-            <!-- Кнопка переходу на OLX -->
-            <div class="mt-auto pt-4">
-              <a
-                href="${OLX_STORE_URL}"
-                data-olx-link
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-md shadow-amber-500/15"
-              >
-                <span>Підібрати та замовити ${car.orderLabel} у Superauto-Led на OLX</span>
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
                 </svg>
-              </a>
+
+                <span>
+                    Супер-Авто<span class="accent">LED</span>
+                </span>
+
+            </a>
+
+            <a class="btn primary"
+               data-olx
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Магазин OLX ↗
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Основний вміст -->
+
+    <main class="container">
+
+        <!-- Заголовок -->
+
+        <section class="hero">
+
+            <h1>
+
+                Підбір
+                <span class="accent">LED-ламп</span>
+                за автомобілем
+
+            </h1>
+
+            <p>
+
+                Оберіть марку, модель та рік випуску
+                або скористайтеся пошуком.
+
+            </p>
+
+            <div class="benefits">
+
+                <span>✓ Швидкий підбір</span>
+
+                <span>✓ Консультація</span>
+
+                <span>✓ Знижки для ЗСУ</span>
+
             </div>
-          </article>
-        `;
-      }).join('');
-    }
 
-    function resetAllFilters() {
-      state.search = '';
-      state.brand = 'all';
-      state.year = 'all';
-      searchInput.value = '';
-      brandSelect.value = 'all';
-      yearSelect.value = 'all';
-      updateActiveTagStyles();
-      render();
-    }
+        </section>
 
-    // Обробники подій
-    searchInput.addEventListener('input', e => {
-      state.search = e.target.value;
-      render();
-    });
+        <!-- Фільтри -->
 
-    clearSearchBtn.addEventListener('click', () => {
-      state.search = '';
-      searchInput.value = '';
-      searchInput.focus();
-      render();
-    });
+        <section class="filters"
+                 aria-label="Пошук та фільтри">
 
-    brandSelect.addEventListener('change', e => {
-      state.brand = e.target.value;
-      updateActiveTagStyles();
-      render();
-    });
+            <div class="filter-grid">
 
-    yearSelect.addEventListener('change', e => {
-      state.year = e.target.value;
-      render();
-    });
+                <div class="field search-field">
 
-    resetFiltersBtn.addEventListener('click', resetAllFilters);
-    emptyResetBtn.addEventListener('click', resetAllFilters);
+                    <label for="search">
 
-    // Запуск
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-    initFilters();
-    applyOlxLinks();
-    render();
-  </script>
+                        Пошук автомобіля або цоколя
+
+                    </label>
+
+                    <input type="search"
+                           id="search"
+                           placeholder="Passat B6, Ауді, H7, D3S..."
+                           autocomplete="off"
+                           autocapitalize="off"
+                           spellcheck="false"
+                           enterkeyhint="search">
+
+                </div>
+
+                <div class="field">
+
+                    <label for="brand">
+
+                        Марка
+
+                    </label>
+
+                    <select id="brand">
+
+                        <option value="">Усі марки</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="model">
+
+                        Модель
+
+                    </label>
+
+                    <select id="model">
+
+                        <option value="">Усі моделі</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="year">
+
+                        Рік випуску
+
+                    </label>
+
+                    <select id="year">
+
+                        <option value="">Усі роки</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Швидкі кнопки марок -->
+
+            <div id="quickBrands"
+                 class="quick"
+                 aria-label="Швидкий вибір марки">
+            </div>
+
+        </section>
+
+        <!-- Результати пошуку -->
+
+        <div class="results-bar">
+
+            <span id="counter"
+                  role="status"
+                  aria-live="polite">
+
+                Завантаження бази автомобілів...
+
+            </span>
+
+            <button type="button"
+                    id="reset"
+                    class="reset">
+
+                ↻ Скинути фільтри
+
+            </button>
+
+        </div>
+
+        <p class="notice">
+
+            Цоколі можуть відрізнятися залежно від комплектації,
+            ринку та типу оптики. Перед замовленням перевірте
+            маркування встановленої лампи.
+
+        </p>
+
+        <!-- Картки автомобілів -->
+
+        <section id="cards"
+                 class="cards"
+                 aria-label="Результати підбору">
+        </section>
+
+        <!-- Автомобіль не знайдено -->
+
+        <section id="empty"
+                 class="empty"
+                 hidden>
+
+            <h2>Автомобіль не знайдено</h2>
+
+            <p>
+
+                Спробуйте змінити запит або напишіть нам.
+                Допоможемо підібрати лампи для вашого автомобіля.
+
+            </p>
+
+            <div class="contact-actions">
+
+                <a class="btn primary"
+                   data-olx
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Написати на OLX ↗
+
+                </a>
+
+                <a class="btn secondary viber-btn"
+                   data-viber
+                   aria-label="Написати у Viber 067 70 864 81">
+
+                    Viber · 067 70 864 81
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Показати ще -->
+
+        <div class="more-wrap">
+
+            <button type="button"
+                    id="more"
+                    class="btn secondary"
+                    hidden>
+
+                Показати ще
+
+            </button>
+
+        </div>
+
+        <!-- Консультація -->
+
+        <section class="consultation">
+
+            <h2>
+
+                Потрібна допомога
+                <span class="accent">з підбором?</span>
+
+            </h2>
+
+            <p>
+
+                Напишіть нам марку, модель та рік випуску
+                автомобіля. Допоможемо підібрати відповідні
+                LED-лампи.
+
+            </p>
+
+            <div class="contact-actions">
+
+                <a class="btn primary"
+                   data-olx
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Написати на OLX ↗
+
+                </a>
+
+                <a class="btn secondary viber-btn"
+                   data-viber
+                   aria-label="Написати у Viber 067 70 864 81">
+
+                    Viber · 067 70 864 81
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <noscript>
+
+            <section class="empty">
+
+                <h2>JavaScript вимкнено</h2>
+
+                <p>
+
+                    Для роботи підбору автомобільних ламп
+                    увімкніть JavaScript у браузері.
+
+                </p>
+
+            </section>
+
+        </noscript>
+
+    </main>
+
+    <!-- Підвал -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <strong>
+
+                Супер-Авто<span class="accent">LED</span>
+
+            </strong>
+
+            <p>
+
+                Автомобільні LED-лампи та підбір освітлення
+
+            </p>
+
+            <p>
+
+                © <span id="copyright"></span>
+                Супер-АвтоLED
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Кнопка повернення нагору -->
+
+    <button type="button"
+            id="top"
+            aria-label="Повернутися нагору"
+            hidden>
+
+        ↑
+
+    </button>
+
+    <!-- Повідомлення про копіювання -->
+
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
 </body>
+
 </html>
