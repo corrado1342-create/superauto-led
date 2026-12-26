@@ -2,6 +2,8 @@
 
 (() => {
 
+    const PHONE_NUMBER = "380677086481";
+
     /* Перевірка підключення основних файлів */
 
     if (!window.CONFIG || typeof window.CONFIG !== "object") {
@@ -165,59 +167,32 @@
     const additionalSockets = {
 
         H1: ["h1"],
-
         H3: ["h3"],
-
         H4: ["h4", "9003", "hb2"],
-
         H7: ["h7"],
-
         H8: ["h8"],
-
         H9: ["h9"],
-
         H11: ["h11"],
-
         H13: ["h13", "9008"],
-
         H15: ["h15"],
-
         H16: ["h16"],
-
         H27W1: ["h27w1", "880"],
-
         H27W2: ["h27w2", "881"],
-
         HIR1: ["hir1", "9011"],
-
         HIR2: ["hir2", "9012"],
-
         HB1: ["hb1", "9004"],
-
         HB3: ["hb3", "9005"],
-
         HB4: ["hb4", "9006"],
-
         HB5: ["hb5", "9007"],
-
         D1S: ["d1s"],
-
         D1R: ["d1r"],
-
         D2S: ["d2s"],
-
         D2R: ["d2r"],
-
         D3S: ["d3s"],
-
         D3R: ["d3r"],
-
         D4S: ["d4s"],
-
         D4R: ["d4r"],
-
         D5S: ["d5s"],
-
         D8S: ["d8s"]
 
     };
@@ -259,23 +234,14 @@
         const normalized = normalizeSocket(value);
 
         return socketMap.has(normalized) ||
-
             /^h\d{1,2}[a-z]?$/.test(normalized) ||
-
             /^hb\d{1,2}$/.test(normalized) ||
-
             /^hir\d+$/.test(normalized) ||
-
             /^d\d+[sr]$/.test(normalized) ||
-
             /^h27w[12]$/.test(normalized) ||
-
             /^psx\d+w$/.test(normalized) ||
-
             /^w\d+w$/.test(normalized) ||
-
             /^p\d+w$/.test(normalized) ||
-
             /^t\d{1,2}$/.test(normalized);
 
     }
@@ -358,9 +324,7 @@
         const index = normalize([
 
             name,
-
             name.replace(/\s/g, ""),
-
             ...aliases
 
         ].join(" "));
@@ -450,7 +414,6 @@
         const list = [
 
             "",
-
             ...(config.quickBrands || []).filter(item =>
                 brands.includes(item)
             )
@@ -509,57 +472,25 @@
 
     }
 
-    /* Текст для копіювання */
+    /* Копіювання номера телефону (без пробілів) */
 
-    function copyText(car) {
+    async function copyPhone() {
 
-        const isXenon = /xenon/i.test(car.model);
-
-        return [
-
-            `${car.brand} ${car.model}`,
-
-            `Роки: ${car.from}–${car.to}`,
-
-            `Ближнє світло: ${car.low || "Уточнити"}`,
-
-            `Дальнє світло: ${car.high || "Уточнити"}`,
-
-            `ПТФ: ${car.fog || "Уточнити"}`,
-
-            car.parking
-                ? `Габарити: ${car.parking}`
-                : "",
-
-            car.drl
-                ? `ДХО: ${car.drl}`
-                : "",
-
-            isXenon
-                ? "Підбір для штатної ксенонової оптики, залежить від комплектації."
-                : "Підбір для галогенової оптики, залежить від комплектації.",
-
-            `${config.name} — ${config.website}`,
-
-            `Замовити: ${config.olx}`,
-
-            `Viber: ${config.viberPhone}`
-
-        ].filter(Boolean).join("\n");
-
-    }
-
-    /* Копіювання підбору */
-
-    async function copyCar(car) {
-
-        const text = copyText(car);
+        const text = PHONE_NUMBER;
 
         try {
 
-            await navigator.clipboard.writeText(text);
+            if (navigator.clipboard && window.isSecureContext) {
 
-            showToast("✓ Підбір скопійовано");
+                await navigator.clipboard.writeText(text);
+
+                showToast(`✓ Номер ${text} скопійовано`);
+
+                return;
+
+            }
+
+            throw new Error("Clipboard unavailable");
 
         } catch {
 
@@ -597,11 +528,11 @@
 
             if (success) {
 
-                showToast("✓ Підбір скопійовано");
+                showToast(`✓ Номер ${text} скопійовано`);
 
             } else {
 
-                window.prompt("Скопіюйте підбір:", text);
+                window.prompt("Скопіюйте номер:", text);
 
             }
 
@@ -616,13 +547,9 @@
         return String(value ?? "").replace(/[&<>"']/g, char => ({
 
             "&": "&amp;",
-
             "<": "&lt;",
-
             ">": "&gt;",
-
             '"': "&quot;",
-
             "'": "&#39;"
 
         })[char]);
@@ -712,9 +639,10 @@
             <div class="card-actions">
 
                 <button type="button"
-                        class="btn secondary copy">
+                        class="btn secondary copy"
+                        aria-label="Скопіювати номер ${PHONE_NUMBER}">
 
-                    Копіювати
+                    ${PHONE_NUMBER}
 
                 </button>
 
@@ -733,7 +661,7 @@
         article.querySelector(".order").href = config.olx;
 
         article.querySelector(".copy")
-            .addEventListener("click", () => copyCar(car));
+            .addEventListener("click", copyPhone);
 
         return article;
 
@@ -793,8 +721,6 @@
 
     function matches(car, word) {
 
-        /* Пошук за роком випуску */
-
         if (/^(19|20)\d{2}$/.test(word)) {
 
             const selectedYear = Number(word);
@@ -803,8 +729,6 @@
                    selectedYear <= car.to;
 
         }
-
-        /* Пошук за цоколем та альтернативними назвами */
 
         if (isSocket(word)) {
 
@@ -815,8 +739,6 @@
             );
 
         }
-
-        /* Пошук кількох альтернативних цоколів */
 
         if (/[/,;|]/.test(word)) {
 
@@ -839,8 +761,6 @@
 
         }
 
-        /* Пошук марки та моделі */
-
         return car.index.includes(word);
 
     }
@@ -853,29 +773,18 @@
 
         const query = normalize(search.value)
 
-            /* H 11, H-11, Н 11 → H11 */
-
             .replace(
                 /(^|\s)([hн])\s+(\d{1,2})(?=\s|$|[/,;|])/g,
                 "$1$2$3"
             )
-
-            /* HB 3, HIR 2 → HB3, HIR2 */
-
             .replace(
                 /(^|\s)(hb|нв|hir)\s+(\d+)(?=\s|$|[/,;|])/g,
                 "$1$2$3"
             )
-
-            /* D 1 S, D3 S → D1S, D3S */
-
             .replace(
                 /(^|\s)([dд])\s*(\d+)\s*([srс])(?=\s|$|[/,;|])/g,
                 "$1$2$3$4"
             )
-
-            /* H7 / H11 → H7/H11 */
-
             .replace(/\s*([/,;|])\s*/g, "$1");
 
         const words = query
@@ -928,8 +837,6 @@
 
     });
 
-    /* Зміна марки */
-
     brand.addEventListener("change", () => {
 
         clearTimeout(searchTimer);
@@ -940,8 +847,6 @@
 
     });
 
-    /* Зміна моделі */
-
     model.addEventListener("change", () => {
 
         clearTimeout(searchTimer);
@@ -949,8 +854,6 @@
         applyFilters();
 
     });
-
-    /* Зміна року */
 
     year.addEventListener("change", () => {
 
@@ -960,8 +863,6 @@
 
     });
 
-    /* Показати ще */
-
     more.addEventListener("click", () => {
 
         limit += pageSize;
@@ -969,8 +870,6 @@
         render();
 
     });
-
-    /* Повне скидання фільтрів */
 
     reset.addEventListener("click", () => {
 
@@ -990,15 +889,11 @@
 
     });
 
-    /* Відображення кнопки повернення нагору */
-
     window.addEventListener("scroll", () => {
 
         topButton.hidden = window.scrollY < 500;
 
     }, { passive: true });
-
-    /* Повернення нагору */
 
     topButton.addEventListener("click", () => {
 
@@ -1011,8 +906,6 @@
         });
 
     });
-
-    /* Запуск */
 
     createQuickBrands();
 
