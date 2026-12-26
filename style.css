@@ -172,13 +172,46 @@ svg {
     border-color: var(--accent);
 }
 
-/* Заголовок */
+/* Заголовок + баннер-подложка */
 
 .hero {
+    position: relative;
+    overflow: hidden;
     text-align: center;
     padding: 38px 0 28px;
     min-width: 0;
     max-width: 100%;
+    border-radius: 18px;
+    margin-top: 12px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("img/hero-banner.jpg") center / cover no-repeat;
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 17, 32, 0.35) 0%,
+        rgba(11, 17, 32, 0.72) 72%,
+        rgba(11, 17, 32, 0.98) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1 {
